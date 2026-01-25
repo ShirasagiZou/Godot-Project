@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Squash the Creeps (3D)": {
+      "commandName": "Project"
+    },
+    "Attach Godot": {
+      "commandName": "Executable",
+      "executablePath": "D:\\Software\\Godot_v4.5.1-stable_mono_win64\\Godot_v4.5.1-stable_mono_win64.exe",
+      "commandLineArgs": "-- . --verbose",
+      "workingDirectory": ".",
+      "nativeDebugging": true
+    }
+  }
+}

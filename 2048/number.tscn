@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://whvx7lr03gyh"]
+
+[ext_resource type="Script" uid="uid://r5fhtgovacb6" path="res://Scripts/Number.cs" id="1_r3wqd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r3wqd"]
+radius = 100.0
+
+[node name="Number" type="Sprite2D" groups=["NumberGroup"]]
+script = ExtResource("1_r3wqd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(180, 180)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.51, 0.51, 1)
+
+[node name="Value" type="Label" parent="."]
+custom_minimum_size = Vector2(180, 180)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 78
+text = "2048"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_r3wqd")
+
+[connection signal="area_entered" from="Area2D" to="." method="OnOtherNumberBodyEntered"]

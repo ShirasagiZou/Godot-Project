@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf5avdqvwkwbr"]
+
+[ext_resource type="Script" uid="uid://cn03v8jf3som0" path="res://Scripts/BackRect.cs" id="1_3kxp1"]
+[ext_resource type="PackedScene" uid="uid://whvx7lr03gyh" path="res://number.tscn" id="2_coweg"]
+
+[node name="BackRect" type="ColorRect"]
+custom_minimum_size = Vector2(180, 180)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+color = Color(0.8039216, 0.75686276, 0.7058824, 1)
+script = ExtResource("1_3kxp1")
+numberScene = ExtResource("2_coweg")

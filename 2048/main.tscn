@@ -1,0 +1,117 @@
+[gd_scene load_steps=7 format=3 uid="uid://dym5dpe7674p6"]
+
+[ext_resource type="Script" uid="uid://b3sa5wvkt2yyl" path="res://Scripts/Main.cs" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://whvx7lr03gyh" path="res://number.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bf5avdqvwkwbr" path="res://UI/backRect.tscn" id="5_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(800, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(800, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(16, 800)
+
+[node name="Main" type="Node"]
+script = ExtResource("1_h2yge")
+numberScene = ExtResource("2_1bvp3")
+
+[node name="Background" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(800, 800)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -800.0
+offset_right = 400.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+color = Color(0.73333335, 0.6784314, 0.627451, 1)
+
+[node name="GridContainer" type="GridContainer" parent="Background"]
+custom_minimum_size = Vector2(700, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -390.0
+offset_right = 390.0
+offset_bottom = 390.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="BackRect" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect2" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect3" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect4" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect5" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect6" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect7" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect8" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect9" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect10" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect11" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect12" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect13" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect14" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect15" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="BackRect16" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
+layout_mode = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(400, 100)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(400, 900)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 500)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(800, 500)
+shape = SubResource("RectangleShape2D_1bvp3")

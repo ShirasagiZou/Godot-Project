@@ -1,0 +1,477 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
+using static Godot.TextServer;
+
+public partial class Main : Node
+{
+
+    [Export]
+    private PackedScene numberScene;
+
+    internal int RectLength = 180;
+    internal int Bordwidth = 16;
+    internal static Vector2[,] BirthPosition = new Vector2[4, 4];
+    internal Number[,] Numbers = new Number[4, 4];
+
+    private Vector2 direction = Vector2.Zero;
+
+    private MainState state = MainState.Idle;
+
+    // Called when the node enters the scene tree for the first time.
+    public override void _Ready()
+    {
+        CreateBirthPosition();
+        CreateNumber(0, 1);
+        CreateNumber(0, 2);
+
+    }
+
+    private bool changed = false;
+    public override void _Process(double delta)
+    {
+
+        switch (state)
+        {
+            case MainState.Idle:
+                CheckInput();
+                if (direction != Vector2.Zero)
+                {
+                    state = state.Next();
+                    changed = CalculateMoveNumbers();
+                    MoveNumbers();
+                }
+                break;
+            case MainState.Moving:
+                if (CheckNumbersIdle())
+                {
+                    state = state.Next();
+                }
+                break;
+            case MainState.CalculateAndRemove:
+                changed = CalculateNumbers() || changed;
+                MoveNumbers();
+                state = state.Next();
+                break;
+            case MainState.ReMoving:
+                if (CheckNumbersIdle())
+                {
+                    state = state.Next();
+                }
+                break;
+            case MainState.ChangeValue:
+                ChangeNumbersValue();
+                state = state.Next();
+                break;
+            case MainState.Changing:
+                if (CheckNumbersIdle())
+                {
+                    direction = Vector2.Zero;
+                    if (changed)
+                    {
+                        CreateNumber();
+                        changed = false;
+                    }
+                    state = state.Next();
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void CheckInput()
+    {
+        if (Input.IsActionJustPressed("move_right"))
+        {
+            direction = Vector2.Right;
+        }
+        if (Input.IsActionJustPressed("move_left"))
+        {
+            direction = Vector2.Left;
+        }
+        if (Input.IsActionJustPressed("move_up"))
+        {
+            direction = Vector2.Up;
+        }
+        if (Input.IsActionJustPressed("move_down"))
+        {
+            direction = Vector2.Down;
+        }
+    }
+
+    private bool CheckNumbersIdle()
+    {
+        bool idle = true;
+        foreach (var item in Numbers)
+        {
+            if (item != null && item.State != NumberState.Idle)
+            {
+                idle = false;
+            }
+        }
+        return idle;
+    }
+
+    private void CreateBirthPosition()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                BirthPosition[i, j] = new Vector2(Bordwidth + RectLength / 2 + j * (RectLength + Bordwidth),
+                    100 + Bordwidth + RectLength / 2 + i * (RectLength + Bordwidth));
+                Numbers[i, j] = null;
+            }
+        }
+    }
+
+    private void CreateNumber(int i, int j)
+    {
+        var number = numberScene.Instantiate<Number>();
+        number.Position = BirthPosition[i, j];
+        number.X = i;
+        number.Y = j;
+        number.Value = 2;
+        Numbers[i, j] = number;
+        AddChild(number);
+
+    }
+
+
+    private void CreateNumber()
+    {
+        int i, j;
+        do
+        {
+            i = GD.RandRange(0, 3);
+            j = GD.RandRange(0, 3);
+        }
+        while (Numbers[i, j] != null);
+        CreateNumber(i, j);
+        Debug.WriteLine($"Create:{i},{j}");
+    }
+
+    private bool CalculateNumbers()
+    {
+        bool changed = false;
+        switch (direction.Normalized())
+        {
+            case var v when v == Vector2.Right:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 0; j < 4; j++)
+                    {
+                        if (Numbers[i, j] != null)
+                        {
+                            group.Add(Numbers[i, j]);
+                            Numbers[i, j] = null;
+                        }
+                    }
+                    var result = RecalculateSingleNumbers(group);
+                    result.Reverse();
+                    int k = 3;
+                    if (result.Count != group.Count)
+                    {
+                        changed = true;
+                    }
+                    foreach (Number number in result)
+                    {
+                        Numbers[i, k] = number;
+                        number.X = i;
+                        number.Y = k;
+                        k--;
+                    }
+                }
+                break;
+            case var v when v == Vector2.Left:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 3; j >= 0; j--)
+                    {
+                        if (Numbers[i, j] != null)
+                        {
+                            group.Add(Numbers[i, j]);
+                            Numbers[i, j] = null;
+                        }
+                    }
+                    var result = RecalculateSingleNumbers(group);
+                    result.Reverse();
+                    int k = 0;
+                    if (result.Count != group.Count)
+                    {
+                        changed = true;
+                    }
+                    foreach (Number number in result)
+                    {
+                        Numbers[i, k] = number;
+                        number.X = i;
+                        number.Y = k;
+                        k++;
+                    }
+                }
+
+                break;
+            case var v when v == Vector2.Down:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 0; j < 4; j++)
+                    {
+                        if (Numbers[j, i] != null)
+                        {
+                            group.Add(Numbers[j,i]);
+                            Numbers[j, i] = null;
+                        }
+                    }
+                    var result = RecalculateSingleNumbers(group);
+                    result.Reverse();
+                    int k = 3;
+                    if (result.Count != group.Count)
+                    {
+                        changed = true;
+                    }
+                    foreach (Number number in result)
+                    {
+                        Numbers[k, i] = number;
+                        number.X = k;
+                        number.Y = i;
+                        k--;
+                    }
+                }
+                break;
+            case var v when v == Vector2.Up:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 3; j >= 0; j--)
+                    {
+                        if (Numbers[j, i] != null)
+                        {
+                            group.Add(Numbers[j, i]);
+                            Numbers[j, i] = null;
+                        }
+                    }
+                    var result = RecalculateSingleNumbers(group);
+                    result.Reverse();
+                    int k = 0;
+                    if (result.Count != group.Count)
+                    {
+                        changed = true;
+                    }
+                    foreach (Number number in result)
+                    {
+                        Numbers[k, i] = number;
+                        number.X = k;
+                        number.Y = i;
+                        k++;
+                    }
+                }
+                break;
+        }
+        return changed;
+    }
+
+    private bool CalculateMoveNumbers()
+    {
+        bool changed = false;
+        switch (direction.Normalized())
+        {
+            case var v when v == Vector2.Right:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 0; j < 4; j++)
+                    {
+                        if (Numbers[i, j] != null)
+                        {
+                            group.Add(Numbers[i, j]);
+                            Numbers[i, j] = null;
+                        }
+                    }
+                    group.Reverse();
+                    int k = 3;
+                    foreach (Number number in group)
+                    {
+                        if (number.X != i || number.Y != k)
+                        {
+                            changed = true;
+                        }
+                        Numbers[i, k] = number;
+                        number.X = i;
+                        number.Y = k;
+                        k--;
+                    }
+                }
+                break;
+            case var v when v == Vector2.Left:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 3; j >= 0; j--)
+                    {
+                        if (Numbers[i, j] != null)
+                        {
+                            group.Add(Numbers[i, j]);
+                            Numbers[i, j] = null;
+                        }
+                    }
+                    group.Reverse();
+                    int k = 0;
+                    foreach (Number number in group)
+                    {
+                        if (number.X != i || number.Y != k)
+                        {
+                            changed = true;
+                        }
+                        Numbers[i, k] = number;
+                        number.X = i;
+                        number.Y = k;
+                        k++;
+                    }
+                }
+
+                break;
+            case var v when v == Vector2.Down:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 0; j < 4; j++)
+                    {
+                        if (Numbers[j,i] != null)
+                        {
+                            group.Add(Numbers[j, i]);
+                            Numbers[j, i] = null;
+                        }
+                    }
+                    group.Reverse();
+                    int k = 3;
+                    foreach (Number number in group)
+                    {
+                        if (number.X != k || number.Y != i)
+                        {
+                            changed = true;
+                        }
+                        Numbers[k,i] = number;
+                        number.X = k;
+                        number.Y = i;
+                        k--;
+                    }
+                }
+                break;
+            case var v when v == Vector2.Up:
+                for (int i = 0; i < 4; i++)
+                {
+                    List<Number> group = new List<Number>();
+                    for (int j = 3; j >= 0; j--)
+                    {
+                        if (Numbers[j, i] != null)
+                        {
+                            group.Add(Numbers[j, i]);
+                            Numbers[j, i] = null;
+                        }
+                    }
+                    group.Reverse();
+                    int k = 0;
+                    foreach (Number number in group)
+                    {
+                        if (number.X != k || number.Y != i)
+                        {
+                            changed = true;
+                        }
+                        Numbers[k, i] = number;
+                        number.X = k;
+                        number.Y = i;
+                        k++;
+                    }
+                }
+                break;
+
+        }
+        return changed;
+    }
+
+    private List<Number> RecalculateSingleNumbers(List<Number> numbers)
+    {
+        var values = new List<Number>(numbers);
+        if (values.Count <= 1)
+        {
+            return values;
+        }
+        bool changed = false;
+        do
+        {
+            changed = false;
+            for (int i = 0; i < values.Count - 1; i++)
+            {
+                if (values[i].NextValue == values[i + 1].NextValue)
+                {
+                    values[i].NextValue = values[i].NextValue * 2;
+                    var tmp = values[i + 1];
+                    values.Remove(tmp);
+                    tmp.QueueFree();
+                    changed = true;
+                    break;
+                }
+            }
+        }
+        while (changed && values.Count >= 2);
+        return values;
+    }
+
+    private void MoveNumbers()
+    {
+        foreach (var number in Numbers)
+        {
+            if (number != null)
+            {
+                number.StartMove(direction);
+            }
+        }
+    }
+
+    private void ChangeNumbersValue()
+    {
+        foreach (var number in Numbers)
+        {
+            if (number != null)
+            {
+                number.ChangeValue();
+            }
+        }
+    }
+
+
+}
+
+public enum MainState
+{
+    Idle,
+    Moving,
+    CalculateAndRemove,
+    ReMoving,
+    ChangeValue,
+    Changing,
+}
+
+public static class EnumExtension
+{
+    public static MainState Next(this MainState state)
+    {
+        return state switch
+        {
+            MainState.Idle => MainState.Moving,
+            MainState.Moving => MainState.CalculateAndRemove,
+            MainState.CalculateAndRemove => MainState.ReMoving,
+            MainState.ReMoving => MainState.ChangeValue,
+            MainState.ChangeValue => MainState.Changing,
+            MainState.Changing => MainState.Idle,
+            _ => MainState.Idle,
+        };
+    }
+}
