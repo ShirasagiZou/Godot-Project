@@ -15,6 +15,20 @@ public partial class Main : Node
     internal int RectLength = 180;
     internal int Bordwidth = 16;
     internal static Vector2[,] BirthPosition = new Vector2[4, 4];
+    internal static Dictionary<int, Color> NumberColors = new Dictionary<int, Color>()
+    {
+        {2,new Color(0.933f, 0.894f, 0.855f)},
+        {4,new Color(0.929f, 0.878f, 0.784f)},
+        {8,new Color(0.949f, 0.694f, 0.475f)},
+        {16,new Color(0.961f, 0.584f, 0.388f)},
+        {32,new Color(0.965f, 0.486f, 0.373f)},
+        {64,new Color(0.965f, 0.369f, 0.231f)},
+        {128,new Color(0.929f, 0.812f, 0.447f)},
+        {256,new Color(0.929f, 0.8f, 0.38f)},
+        {512,new Color(0.933f, 0.894f, 0.855f)},
+        {1024,new Color(0.933f, 0.894f, 0.855f)},
+        {2048,new Color(0.933f, 0.894f, 0.855f)},
+    };
     internal Number[,] Numbers = new Number[4, 4];
 
     private Vector2 direction = Vector2.Zero;
@@ -225,7 +239,7 @@ public partial class Main : Node
                     {
                         if (Numbers[j, i] != null)
                         {
-                            group.Add(Numbers[j,i]);
+                            group.Add(Numbers[j, i]);
                             Numbers[j, i] = null;
                         }
                     }
@@ -343,7 +357,7 @@ public partial class Main : Node
                     List<Number> group = new List<Number>();
                     for (int j = 0; j < 4; j++)
                     {
-                        if (Numbers[j,i] != null)
+                        if (Numbers[j, i] != null)
                         {
                             group.Add(Numbers[j, i]);
                             Numbers[j, i] = null;
@@ -357,7 +371,7 @@ public partial class Main : Node
                         {
                             changed = true;
                         }
-                        Numbers[k,i] = number;
+                        Numbers[k, i] = number;
                         number.X = k;
                         number.Y = i;
                         k--;

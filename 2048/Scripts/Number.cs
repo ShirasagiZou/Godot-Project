@@ -54,6 +54,7 @@ public partial class Number : Sprite2D
     public void ChangeValue() 
     {
         Value = NextValue;
+        GetNode<ColorRect>("ColorRect").Color = Main.NumberColors[Value];
         State = NumberState.Idle;
     }
 }

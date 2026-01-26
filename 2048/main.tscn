@@ -1,17 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://dym5dpe7674p6"]
+[gd_scene load_steps=4 format=3 uid="uid://dym5dpe7674p6"]
 
 [ext_resource type="Script" uid="uid://b3sa5wvkt2yyl" path="res://Scripts/Main.cs" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://whvx7lr03gyh" path="res://number.tscn" id="2_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://bf5avdqvwkwbr" path="res://UI/backRect.tscn" id="5_lquwl"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
-size = Vector2(800, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
-size = Vector2(800, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
-size = Vector2(16, 800)
+[ext_resource type="PackedScene" uid="uid://bf5avdqvwkwbr" path="res://backRect.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_h2yge")
@@ -51,67 +42,64 @@ columns = 4
 
 [node name="BackRect" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect2" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect3" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect4" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect5" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect6" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect7" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect8" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect9" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect10" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect11" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect12" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect13" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect14" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect15" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
+script = null
 
 [node name="BackRect16" parent="Background/GridContainer" instance=ExtResource("5_lquwl")]
 layout_mode = 2
-
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(400, 100)
-shape = SubResource("RectangleShape2D_lquwl")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(400, 900)
-shape = SubResource("RectangleShape2D_7mycd")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(0, 500)
-shape = SubResource("RectangleShape2D_1bvp3")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(800, 500)
-shape = SubResource("RectangleShape2D_1bvp3")
+script = null
