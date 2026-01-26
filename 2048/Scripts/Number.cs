@@ -6,7 +6,7 @@ using static Godot.WebSocketPeer;
 
 public partial class Number : Sprite2D
 {
-    private int speed = 49;
+    private int speed = 98;
 
     public NumberState State { get; set; } = NumberState.Idle;
 
@@ -28,8 +28,15 @@ public partial class Number : Sprite2D
     public int X;
     public int Y;
 
+    [Signal]
+    public delegate void WinEventHandler();
 
-    public override void _PhysicsProcess(double delta)
+    public override void _Ready()
+    {
+        GetNode<AnimationPlayer>("AnimationPlayer").Play("create");
+    }
+
+    public override void _Process(double delta)
     {
         if (State == NumberState.Move)
         {
@@ -51,10 +58,18 @@ public partial class Number : Sprite2D
         State = NumberState.Move;
     }
 
-    public void ChangeValue() 
+    public void ChangeValue()
     {
-        Value = NextValue;
-        GetNode<ColorRect>("ColorRect").Color = Main.NumberColors[Value];
+        if (Value != NextValue)
+        {
+            Value = NextValue;
+            GetNode<ColorRect>("ColorRect").Color = Main.NumberColors[Value];
+            GetNode<AnimationPlayer>("AnimationPlayer").Play("merge");
+            if (value == 2048)
+            {
+                EmitSignal(SignalName.Win);
+            }
+        }
         State = NumberState.Idle;
     }
 }

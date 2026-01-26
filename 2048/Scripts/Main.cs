@@ -1,10 +1,5 @@
 using Godot;
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
-using System.Linq;
-using static Godot.TextServer;
 
 public partial class Main : Node
 {
@@ -25,9 +20,9 @@ public partial class Main : Node
         {64,new Color(0.965f, 0.369f, 0.231f)},
         {128,new Color(0.929f, 0.812f, 0.447f)},
         {256,new Color(0.929f, 0.8f, 0.38f)},
-        {512,new Color(0.933f, 0.894f, 0.855f)},
-        {1024,new Color(0.933f, 0.894f, 0.855f)},
-        {2048,new Color(0.933f, 0.894f, 0.855f)},
+        {512,new Color(0.929f, 0.784f, 0.314f)},
+        {1024,new Color(0.93f, 0.713f, 0.0f)},
+        {2048,new Color(1.0f, 0.79f, 0.1f)},
     };
     internal Number[,] Numbers = new Number[4, 4];
 
@@ -38,15 +33,20 @@ public partial class Main : Node
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
+        GetNode<Label>("ResultLabel").Hide();
         CreateBirthPosition();
-        CreateNumber(0, 1);
-        CreateNumber(0, 2);
-
+        CreateNumber();
+        CreateNumber();
     }
 
     private bool changed = false;
+    private bool isEnd = false;
     public override void _Process(double delta)
     {
+        if (isEnd)
+        {
+            return;
+        }
 
         switch (state)
         {
@@ -83,13 +83,36 @@ public partial class Main : Node
             case MainState.Changing:
                 if (CheckNumbersIdle())
                 {
+                    bool die = true;
                     direction = Vector2.Zero;
                     if (changed)
                     {
                         CreateNumber();
                         changed = false;
+                        die = false;
                     }
-                    state = state.Next();
+                    else
+                    {
+                        foreach (var item in Numbers)
+                        {
+                            if (item == null)
+                            {
+                                die = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (die)
+                    {
+                        isEnd = true;
+                        var label = GetNode<Label>("ResultLabel");
+                        label.Text = "You Die!";
+                        RemoveChild(label);
+                        AddChild(label);
+                        label.Show();
+                    }
+                    else
+                        state = state.Next();
                 }
                 break;
             default:
@@ -150,11 +173,21 @@ public partial class Main : Node
         number.X = i;
         number.Y = j;
         number.Value = 2;
+        number.Win += Number_Win;
         Numbers[i, j] = number;
         AddChild(number);
 
     }
 
+    private void Number_Win()
+    {
+        isEnd = true;
+        var label = GetNode<Label>("ResultLabel");
+        label.Text = "Win!";
+        RemoveChild(label);
+        AddChild(label);
+        label.Show();
+    }
 
     private void CreateNumber()
     {
@@ -166,7 +199,6 @@ public partial class Main : Node
         }
         while (Numbers[i, j] != null);
         CreateNumber(i, j);
-        Debug.WriteLine($"Create:{i},{j}");
     }
 
     private bool CalculateNumbers()
@@ -417,24 +449,23 @@ public partial class Main : Node
         {
             return values;
         }
-        bool changed = false;
-        do
+        List<Number> preDelete = new List<Number>();
+        for (int i = values.Count - 1; i > 0; i--)
         {
-            changed = false;
-            for (int i = 0; i < values.Count - 1; i++)
+            if (values[i].NextValue == values[i - 1].NextValue)
             {
-                if (values[i].NextValue == values[i + 1].NextValue)
-                {
-                    values[i].NextValue = values[i].NextValue * 2;
-                    var tmp = values[i + 1];
-                    values.Remove(tmp);
-                    tmp.QueueFree();
-                    changed = true;
-                    break;
-                }
+                values[i - 1].NextValue = values[i - 1].NextValue * 2;
+                preDelete.Add(values[i]);
+                GetNode<ScoreLabel>("ScoreLabel").AddScore(values[i - 1].NextValue);
+                i--;
+                continue;
             }
         }
-        while (changed && values.Count >= 2);
+        preDelete.ForEach(n =>
+        {
+            values.Remove(n);
+            n.QueueFree();
+        });
         return values;
     }
 
@@ -459,8 +490,6 @@ public partial class Main : Node
             }
         }
     }
-
-
 }
 
 public enum MainState
@@ -471,6 +500,8 @@ public enum MainState
     ReMoving,
     ChangeValue,
     Changing,
+    Win,
+    Die,
 }
 
 public static class EnumExtension

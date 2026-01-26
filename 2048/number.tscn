@@ -1,9 +1,48 @@
-[gd_scene load_steps=3 format=3 uid="uid://whvx7lr03gyh"]
+[gd_scene load_steps=6 format=3 uid="uid://whvx7lr03gyh"]
 
 [ext_resource type="Script" uid="uid://r5fhtgovacb6" path="res://Scripts/Number.cs" id="1_r3wqd"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_r3wqd"]
-radius = 100.0
+[sub_resource type="Animation" id="Animation_7y20y"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_4ajyc"]
+resource_name = "merge"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(180, 180), Vector2(210, 210), Vector2(180, 180)]
+}
+
+[sub_resource type="Animation" id="Animation_r3wqd"]
+resource_name = "create"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0a5s1"]
+_data = {
+&"RESET": SubResource("Animation_7y20y"),
+&"create": SubResource("Animation_r3wqd"),
+&"merge": SubResource("Animation_4ajyc")
+}
 
 [node name="Number" type="Sprite2D" groups=["NumberGroup"]]
 script = ExtResource("1_r3wqd")
@@ -21,7 +60,10 @@ offset_right = 90.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 color = Color(0.93333334, 0.89411765, 0.85490197, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Value" type="Label" parent="."]
 custom_minimum_size = Vector2(180, 180)
@@ -41,11 +83,7 @@ text = "2048"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Area2D" type="Area2D" parent="."]
-collision_layer = 3
-collision_mask = 3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CircleShape2D_r3wqd")
-
-[connection signal="area_entered" from="Area2D" to="." method="OnOtherNumberBodyEntered"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0a5s1")
+}
