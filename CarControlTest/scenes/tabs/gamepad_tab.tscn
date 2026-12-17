@@ -1,0 +1,189 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/gamepad_tab.gd" id="1_gp"]
+[ext_resource type="Script" path="res://scripts/ui/gamepad_visualizer.gd" id="2_vis"]
+
+[node name="GamepadTab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_gp")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="VisualizerCard" type="PanelContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.55
+
+[node name="VBox" type="VBoxContainer" parent="HBox/VisualizerCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="HBox/VisualizerCard/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBox/VisualizerCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "物理手柄输入图示（仅展示，触摸无效）"
+
+[node name="ActiveKeysLabel" type="Label" parent="HBox/VisualizerCard/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 13
+text = "当前按下按键：无"
+
+[node name="GamepadVisualizer" type="Control" parent="HBox/VisualizerCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_vis")
+
+[node name="SideColumn" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+theme_override_constants/separation = 10
+
+[node name="DeviceCard" type="PanelContainer" parent="HBox/SideColumn"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HBox/SideColumn/DeviceCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="HBox/SideColumn/DeviceCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "手柄设备状态"
+
+[node name="DeviceNameLabel" type="Label" parent="HBox/SideColumn/DeviceCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "无设备"
+autowrap_mode = 3
+
+[node name="DeviceStatusLabel" type="Label" parent="HBox/SideColumn/DeviceCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "未连接"
+
+[node name="EnablePanel" type="PanelContainer" parent="HBox/SideColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HBox/SideColumn/EnablePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EnableStatusLabel" type="Label" parent="HBox/SideColumn/EnablePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "控制未使能"
+
+[node name="EnableHintLabel" type="Label" parent="HBox/SideColumn/EnablePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
+text = "需在前台、手柄已连接且 ROS 已连接时按物理 MENU 键开启"
+autowrap_mode = 3
+
+[node name="TwistCard" type="PanelContainer" parent="HBox/SideColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="HBox/SideColumn/TwistCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HBox/SideColumn/TwistCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "运动映射预览 (Twist)"
+
+[node name="Grid" type="GridContainer" parent="HBox/SideColumn/TwistCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="K0" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "右扳机缩放 s"
+
+[node name="TwistScaleLabel" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.00"
+horizontal_alignment = 2
+
+[node name="K1" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "linear.x (-ly×s)"
+
+[node name="TwistLinearXLabel" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.000"
+horizontal_alignment = 2
+
+[node name="K2" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "linear.y (-lx×s)"
+
+[node name="TwistLinearYLabel" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.000"
+horizontal_alignment = 2
+
+[node name="K3" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "angular.z (-rx×s)"
+
+[node name="TwistAngularZLabel" type="Label" parent="HBox/SideColumn/TwistCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.000"
+horizontal_alignment = 2
+
+[node name="ZeroNote" type="Label" parent="HBox/SideColumn/TwistCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.52549, 0.619608, 1)
+theme_override_font_sizes/font_size = 12
+text = "linear.z / angular.x / angular.y 恒为 0；右摇杆 Y 与左扳机无功能"
+autowrap_mode = 3
+
+[node name="TransmitStateLabel" type="Label" parent="HBox/SideColumn/TwistCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "未发送运动指令"
+autowrap_mode = 3

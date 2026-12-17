@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://dkhhw3yu2h3t5"]
+
+[ext_resource type="Script" uid="uid://osikbyhu8y8m" path="res://scripts/ui/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/tabs/connection_tab.tscn" id="2_conn"]
+[ext_resource type="PackedScene" path="res://scenes/tabs/params_tab.tscn" id="3_params"]
+[ext_resource type="PackedScene" path="res://scenes/tabs/status_tab.tscn" id="4_status"]
+[ext_resource type="PackedScene" path="res://scenes/tabs/gamepad_tab.tscn" id="5_gp"]
+[ext_resource type="PackedScene" path="res://scenes/tabs/fleet_tab.tscn" id="6_fleet"]
+
+[node name="Main" type="Control" unique_id=417307623]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="." unique_id=435786967]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0784314, 0.105882, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=2027878036]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RootVBox" type="VBoxContainer" parent="SafeMargin" unique_id=515612127]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderPanel" type="PanelContainer" parent="SafeMargin/RootVBox" unique_id=1465792213]
+layout_mode = 2
+
+[node name="HeaderHBox" type="HBoxContainer" parent="SafeMargin/RootVBox/HeaderPanel" unique_id=1069901238]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AppTitle" type="Label" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=1863149572]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941176, 0.960784, 0.980392, 1)
+theme_override_font_sizes/font_size = 16
+text = "地坪车控制"
+
+[node name="VSep" type="VSeparator" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=749586575]
+layout_mode = 2
+
+[node name="CurrentPageLabel" type="Label" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=1704543169]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "通讯配置"
+
+[node name="Spacer" type="Control" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=2027506096]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BadgesHBox" type="HBoxContainer" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=1645909390]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RosBadgePanel" type="PanelContainer" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox/BadgesHBox" unique_id=2101601363]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RosBadgeLabel" type="Label" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox/BadgesHBox/RosBadgePanel" unique_id=1111643940]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "ROS: 未连接"
+
+[node name="GamepadBadgePanel" type="PanelContainer" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox/BadgesHBox" unique_id=840572845]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GamepadBadgeLabel" type="Label" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox/BadgesHBox/GamepadBadgePanel" unique_id=490392340]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "手柄: 未连接"
+
+[node name="EnableBadgePanel" type="PanelContainer" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox/BadgesHBox" unique_id=1280159908]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnableBadgeLabel" type="Label" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox/BadgesHBox/EnableBadgePanel" unique_id=1090432604]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "控制: 未使能"
+
+[node name="ControlModeBtn" type="Button" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "编队模式 (/cmd_vel)"
+
+[node name="VSepRight" type="VSeparator" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=1934028868]
+layout_mode = 2
+
+[node name="DrawerOpenBtn" type="Button" parent="SafeMargin/RootVBox/HeaderPanel/HeaderHBox" unique_id=630256637]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "☰"
+
+[node name="TabStack" type="Control" parent="SafeMargin/RootVBox" unique_id=1009377850]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ConnectionTab" parent="SafeMargin/RootVBox/TabStack" unique_id=405567751 instance=ExtResource("2_conn")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="FleetTab" parent="SafeMargin/RootVBox/TabStack" unique_id=894844075 instance=ExtResource("6_fleet")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ParamsTab" parent="SafeMargin/RootVBox/TabStack" unique_id=41835117 instance=ExtResource("3_params")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="StatusTab" parent="SafeMargin/RootVBox/TabStack" unique_id=1984706226 instance=ExtResource("4_status")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="GamepadTab" parent="SafeMargin/RootVBox/TabStack" unique_id=1289399542 instance=ExtResource("5_gp")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="DrawerLayer" type="Control" parent="." unique_id=77426691]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DrawerScrim" type="ColorRect" parent="DrawerLayer" unique_id=1688987851]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="DrawerPanel" type="PanelContainer" parent="DrawerLayer" unique_id=1960004640]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 280.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="DrawerContentMargin" type="MarginContainer" parent="DrawerLayer/DrawerPanel" unique_id=1122577129]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 8
+
+[node name="DrawerVBox" type="VBoxContainer" parent="DrawerLayer/DrawerPanel/DrawerContentMargin" unique_id=1912478739]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DrawerHeader" type="HBoxContainer" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox" unique_id=576193040]
+layout_mode = 2
+
+[node name="DrawerTitle" type="Label" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/DrawerHeader" unique_id=1505783447]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.941176, 0.960784, 0.980392, 1)
+theme_override_font_sizes/font_size = 16
+text = "页面导航"
+
+[node name="DrawerCloseBtn" type="Button" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/DrawerHeader" unique_id=1673528117]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "✕"
+
+[node name="HSep" type="HSeparator" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox" unique_id=1026405276]
+layout_mode = 2
+
+[node name="NavList" type="VBoxContainer" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox" unique_id=601864550]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="TabConnectionBtn" type="Button" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/NavList" unique_id=1576559167]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+text = "通讯配置"
+alignment = 0
+
+[node name="TabFleetBtn" type="Button" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/NavList" unique_id=1919272523]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+text = "车队管理"
+alignment = 0
+
+[node name="TabParamsBtn" type="Button" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/NavList" unique_id=298431314]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+text = "设备参数"
+alignment = 0
+
+[node name="TabStatusBtn" type="Button" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/NavList" unique_id=1818874343]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+text = "设备状态"
+alignment = 0
+
+[node name="TabGamepadBtn" type="Button" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox/NavList" unique_id=1531007684]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+text = "手柄测试"
+alignment = 0
+
+[node name="DrawerHint" type="Label" parent="DrawerLayer/DrawerPanel/DrawerContentMargin/DrawerVBox" unique_id=1853719128]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.52549, 0.619608, 1)
+theme_override_font_sizes/font_size = 12
+text = "支持从屏幕右边缘向左滑动呼出，点击空白处或向右滑动收起"
+autowrap_mode = 3

@@ -1,0 +1,118 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/fleet_tab.gd" id="1_fleet"]
+
+[node name="FleetTab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_fleet")
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ToolbarCard" type="PanelContainer" parent="RootVBox"]
+layout_mode = 2
+
+[node name="ToolbarHBox" type="HBoxContainer" parent="RootVBox/ToolbarCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="InfoVBox" type="VBoxContainer" parent="RootVBox/ToolbarCard/ToolbarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="FormationRow" type="HBoxContainer" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FormationTitle" type="Label" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox/FormationRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "当前唯一编队："
+
+[node name="FormationValueLabel" type="Label" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox/FormationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.133333, 0.772549, 0.368627, 1)
+theme_override_font_sizes/font_size = 15
+text = "车1 (car1)（共 1 台）"
+
+[node name="SyncRow" type="HBoxContainer" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SyncBadgePanel" type="PanelContainer" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox/SyncRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SyncBadgeLabel" type="Label" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox/SyncRow/SyncBadgePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "未下发"
+
+[node name="SyncDetailLabel" type="Label" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox/SyncRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 13
+text = "尚未向总控下发编队"
+autowrap_mode = 3
+
+[node name="ServiceHintLabel" type="Label" parent="RootVBox/ToolbarCard/ToolbarHBox/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.52549, 0.619608, 1)
+theme_override_font_sizes/font_size = 12
+text = "目标服务：/group_car_control/set_parameters  |  参数：group_car_names (string[])"
+
+[node name="ActionsHBox" type="HBoxContainer" parent="RootVBox/ToolbarCard/ToolbarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="ModeToggleBtn" type="Button" parent="RootVBox/ToolbarCard/ToolbarHBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 44)
+layout_mode = 2
+focus_mode = 0
+text = "切换单车模式"
+
+[node name="AddVehicleBtn" type="Button" parent="RootVBox/ToolbarCard/ToolbarHBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 44)
+layout_mode = 2
+focus_mode = 0
+text = "+ 添加车辆"
+
+[node name="FormGroupBtn" type="Button" parent="RootVBox/ToolbarCard/ToolbarHBox/ActionsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 44)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "编队（请先选车）"
+
+[node name="VehicleScroll" type="ScrollContainer" parent="RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VehicleGrid" type="GridContainer" parent="RootVBox/VehicleScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4

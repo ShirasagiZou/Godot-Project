@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/params_tab.gd" id="1_params"]
+
+[node name="ParamsTab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_params")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="EmptyCard" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(540, 180)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/EmptyCard"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/EmptyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 18
+text = "设备参数（测试版暂未接入）"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="CenterContainer/EmptyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45098, 0.52549, 0.619608, 1)
+theme_override_font_sizes/font_size = 14
+text = "本测试版保留该页签为空，不发起尚未提供的 ROS 参数读写请求。
+后续接入参数接口后，将按“连接读取实际值 → 本地编辑保留草稿 → 点击应用统一提交”的约定扩展。"
+horizontal_alignment = 1
+autowrap_mode = 3

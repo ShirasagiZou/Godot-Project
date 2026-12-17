@@ -1,0 +1,226 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/connection_tab.gd" id="1_conn"]
+
+[node name="ConnectionTab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_conn")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LeftColumn" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.05
+theme_override_constants/separation = 12
+
+[node name="ConfigCard" type="PanelContainer" parent="HBox/LeftColumn"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HBox/LeftColumn/ConfigCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="HBox/LeftColumn/ConfigCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 16
+text = "rosbridge WebSocket 连接配置"
+
+[node name="Subtitle" type="Label" parent="HBox/LeftColumn/ConfigCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 13
+text = "仅支持 IPv4 与端口；编辑过程不自动重连。“保存”仅持久化，“连接”先保存再发起单次连接。"
+autowrap_mode = 3
+
+[node name="InputGrid" type="GridContainer" parent="HBox/LeftColumn/ConfigCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="HostLabel" type="Label" parent="HBox/LeftColumn/ConfigCard/VBox/InputGrid"]
+layout_mode = 2
+text = "PC IP 地址 (IPv4)"
+
+[node name="HostInput" type="LineEdit" parent="HBox/LeftColumn/ConfigCard/VBox/InputGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "192.168.1.100"
+
+[node name="PortLabel" type="Label" parent="HBox/LeftColumn/ConfigCard/VBox/InputGrid"]
+layout_mode = 2
+text = "端口 (Port)"
+
+[node name="PortInput" type="LineEdit" parent="HBox/LeftColumn/ConfigCard/VBox/InputGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "9090"
+
+[node name="UrlPreviewLabel" type="Label" parent="HBox/LeftColumn/ConfigCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 13
+text = "目标地址：ws://192.168.1.100:9090"
+
+[node name="ButtonRow" type="HBoxContainer" parent="HBox/LeftColumn/ConfigCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SaveButton" type="Button" parent="HBox/LeftColumn/ConfigCard/VBox/ButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 1
+text = "保存"
+
+[node name="ConnectButton" type="Button" parent="HBox/LeftColumn/ConfigCard/VBox/ButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 1
+text = "连接"
+
+[node name="DisconnectButton" type="Button" parent="HBox/LeftColumn/ConfigCard/VBox/ButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 1
+text = "断开"
+
+[node name="FeedbackLabel" type="Label" parent="HBox/LeftColumn/ConfigCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = ""
+autowrap_mode = 3
+
+[node name="ContractCard" type="PanelContainer" parent="HBox/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="HBox/LeftColumn/ContractCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HBox/LeftColumn/ContractCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "会话与运动安全状态"
+
+[node name="InfoGrid" type="GridContainer" parent="HBox/LeftColumn/ContractCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="K1" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "连接状态"
+
+[node name="StatusValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "未连接"
+
+[node name="K2" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "心跳状态"
+
+[node name="HeartbeatValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "未激活"
+
+[node name="K3" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "会话代次"
+
+[node name="GenerationValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "#0"
+
+[node name="K4" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "说明"
+
+[node name="ReasonValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+autowrap_mode = 3
+
+[node name="K5" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "最近停车请求"
+
+[node name="StopStatusValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox/InfoGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "尚未触发停车请求"
+autowrap_mode = 3
+
+[node name="TopicsValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="TimeoutsValueLabel" type="Label" parent="HBox/LeftColumn/ContractCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+
+[node name="LogCard" type="PanelContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+
+[node name="VBox" type="VBoxContainer" parent="HBox/LogCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HBox/LogCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "通信与控制事件记录（最新在前）"
+
+[node name="LogText" type="RichTextLabel" parent="HBox/LogCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 13
+text = ""
+scroll_following = false

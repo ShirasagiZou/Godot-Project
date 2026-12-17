@@ -1,0 +1,345 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/status_tab.gd" id="1_status"]
+
+[node name="StatusTab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_status")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FreshnessPanel" type="PanelContainer" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BannerHBox" type="HBoxContainer" parent="VBox/FreshnessPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FreshnessLabel" type="Label" parent="VBox/FreshnessPanel/BannerHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "未收到设备状态数据"
+
+[node name="FreshnessDetailLabel" type="Label" parent="VBox/FreshnessPanel/BannerHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+horizontal_alignment = 2
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ContentVBox" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="WheelCard" type="PanelContainer" parent="VBox/Scroll/ContentVBox"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ContentVBox/WheelCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="VBox/Scroll/ContentVBox/WheelCard/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBox/Scroll/ContentVBox/WheelCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "四轮反馈（0=左前、1=右前、2=左后、3=右后）"
+
+[node name="SlipAvgLabel" type="Label" parent="VBox/Scroll/ContentVBox/WheelCard/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "平均滑移率 (slip_ratio_avg)："
+
+[node name="SlipAvgValue" type="Label" parent="VBox/Scroll/ContentVBox/WheelCard/VBox/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+text = "—"
+horizontal_alignment = 2
+
+[node name="WheelTableGrid" type="GridContainer" parent="VBox/Scroll/ContentVBox/WheelCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="MiddleRow" type="HBoxContainer" parent="VBox/Scroll/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="KinematicsCard" type="PanelContainer" parent="VBox/Scroll/ContentVBox/MiddleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "车体速度与原始里程计"
+
+[node name="Grid" type="GridContainer" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="L1" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "body_vx"
+
+[node name="BodyVxValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L4" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "odo_x"
+
+[node name="OdoXValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L2" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "body_vy"
+
+[node name="BodyVyValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L5" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "odo_y"
+
+[node name="OdoYValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L3" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "body_wz"
+
+[node name="BodyWzValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L6" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "odo_theta"
+
+[node name="OdoThetaValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/KinematicsCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="PowerCard" type="PanelContainer" parent="VBox/Scroll/ContentVBox/MiddleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "电源反馈"
+
+[node name="Grid" type="GridContainer" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="L1" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "母线电压 (bus_voltage)"
+
+[node name="BusVoltageValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L2" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "母线电流 (bus_current)"
+
+[node name="BusCurrentValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L3" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "电量 (soc)"
+
+[node name="SocValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="SocBar" type="ProgressBar" parent="VBox/Scroll/ContentVBox/MiddleRow/PowerCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="FaultCard" type="PanelContainer" parent="VBox/Scroll/ContentVBox/MiddleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "状态、故障与 PLC 心跳（原值）"
+
+[node name="Grid" type="GridContainer" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="L1" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "status_word (uint16)"
+
+[node name="StatusWordValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L2" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "error_code (uint32)"
+
+[node name="ErrorCodeValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="L3" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+text = "plc_counter (uint32)"
+
+[node name="PlcCounterValue" type="Label" parent="VBox/Scroll/ContentVBox/MiddleRow/FaultCard/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="DinCard" type="PanelContainer" parent="VBox/Scroll/ContentVBox"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ContentVBox/DinCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ContentVBox/DinCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "数字量输入 din[0..15]"
+
+[node name="DinGrid" type="GridContainer" parent="VBox/Scroll/ContentVBox/DinCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 8
+
+[node name="AinCard" type="PanelContainer" parent="VBox/Scroll/ContentVBox"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ContentVBox/AinCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ContentVBox/AinCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 15
+text = "模拟量输入 ain[0..7]（原始数值）"
+
+[node name="AinGrid" type="GridContainer" parent="VBox/Scroll/ContentVBox/AinCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+columns = 4
